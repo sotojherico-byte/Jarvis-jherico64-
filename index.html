@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#020b18">
+<title>JARVIS · Prototipo 03</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#020914;color:#dffaff;font-family:Arial, sans-serif}body{background:radial-gradient(ellipse at 50% 36%,#103b5d 0,#071a2c 36%,#020914 76%);overflow-x:hidden}main{width:min(100%,480px);min-height:100vh;margin:auto;padding:18px 17px 24px;display:flex;flex-direction:column;position:relative;isolation:isolate}main:before{content:"";position:fixed;inset:0;z-index:-1;opacity:.22;background-image:linear-gradient(#1b6b8b33 1px,transparent 1px),linear-gradient(90deg,#1b6b8b33 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}
+header{display:flex;align-items:center;justify-content:space-between;color:#77ddff;font-size:11px;letter-spacing:3px;font-weight:bold}.pill{border:1px solid #286b8b;border-radius:20px;padding:7px 10px;font-size:9px;box-shadow:0 0 12px #1ba8dc33}h1{text-align:center;font-size:32px;letter-spacing:9px;margin:24px 0 4px;color:#b9f5ff;text-shadow:0 0 22px #22bfff}.sub{text-align:center;color:#78bcd7;font-size:9px;letter-spacing:4px}
+.reactor-wrap{height:280px;display:grid;place-items:center;margin:13px auto 0;width:100%;position:relative}.reactor{width:246px;height:246px;position:relative;display:grid;place-items:center;cursor:pointer;filter:drop-shadow(0 0 20px #0c9fd866)}.halo{position:absolute;border-radius:50%;inset:0;border:1px solid #4bd7ff66;box-shadow:inset 0 0 25px #24bfff22,0 0 22px #159cd544;animation:breathe 4s ease-in-out infinite}.halo.h2{inset:13px;border:1px dashed #80eaffaa;animation:spin 24s linear infinite}.halo.h3{inset:28px;border:2px solid transparent;border-top-color:#9cf4ff;border-bottom-color:#2489c5;transform:rotate(35deg);animation:spin 8s linear infinite}.halo.h4{inset:42px;border:1px solid #2cb8e888;animation:spin 13s linear infinite reverse}.orbit{position:absolute;inset:5px;border-radius:50%;border:1px solid transparent;border-left-color:#4fe3ff;border-right-color:#4fe3ff;transform:rotateX(68deg) rotate(20deg);animation:spin 6s linear infinite}.orbit.o2{inset:18px;transform:rotateX(68deg) rotate(-35deg);animation-duration:9s;border-left-color:#b2f8ff;border-right-color:#168dca}.orbit.o3{inset:32px;transform:rotateY(68deg) rotate(10deg);animation-duration:11s;border-left-color:#2daee2;border-right-color:#a6f4ff}.wave{position:absolute;inset:68px;border:1px solid #62eaff88;border-radius:50%;animation:pulse 2.8s ease-out infinite}.wave.w2{animation-delay:1.4s}.core{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#e7ffff 0,#80edff 7%,#22b9f2 19%,#0872ac 43%,#063052 67%,#031526 72%);box-shadow:0 0 18px #59e5ff,0 0 48px #0c9edb99,inset 0 0 18px #c8fbff99;color:#fff;font-size:29px;font-weight:bold;text-shadow:0 0 12px white;animation:coreglow 4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes breathe{0%,100%{transform:scale(.98);opacity:.65}50%{transform:scale(1.035);opacity:1}}@keyframes pulse{0%{transform:scale(.72);opacity:.8}100%{transform:scale(1.8);opacity:0}}@keyframes coreglow{0%,100%{filter:brightness(.9)}50%{filter:brightness(1.25)}}
+.listening .core{box-shadow:0 0 25px #57ffd5,0 0 75px #19e6c2,inset 0 0 24px white;animation:coreglow .65s infinite}.listening .halo{border-color:#63ffe2;animation-duration:1.2s}.listening .orbit{border-left-color:#8bffe9;border-right-color:#8bffe9;animation-duration:2s}.speaking .core{box-shadow:0 0 30px #6beaff,0 0 85px #139fdf,inset 0 0 25px white}.speaking .wave{animation-duration:1.1s}
+.status{text-align:center;font-size:10px;letter-spacing:2.5px;color:#8de8ff;margin:0 0 14px;min-height:14px}.primary{width:100%;border-radius:28px;padding:15px}button{border:1px solid #36c9f5;background:linear-gradient(180deg,#104263,#071e34);color:#e7fbff;border-radius:13px;padding:13px;font-size:11px;font-weight:bold;letter-spacing:1px;box-shadow:0 0 15px #159ed522}button:active{transform:scale(.98)}.transcript{border:1px solid #1b5877;background:#06192aee;border-radius:12px;padding:12px;margin-top:11px;min-height:58px;font-size:12px;line-height:1.5;color:#c3f2ff}.transcript small{display:block;color:#64b9dc;font-size:9px;letter-spacing:2px;margin-bottom:5px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}.tile{text-align:left;min-height:64px}.tile b{display:block;color:#a9efff;font-size:10px;margin-bottom:6px}.tile small{color:#78aec7;font-size:9px}.warn{border:1px solid #795c2e;background:#211b12;color:#ffdfa7;border-radius:10px;padding:11px;margin-top:12px;font-size:10px;line-height:1.5}footer{margin-top:auto;padding-top:18px;text-align:center;color:#477d99;font-size:8px;letter-spacing:2px}
+</style></head>
+<body><main id="app"><header><span>J.A.R.V.I.S. / SISTEMA PERSONAL</span><span class="pill">PROTOTIPO 03.3</span></header><h1>JARVIS</h1><div class="sub">INTERFAZ HOLOGRÁFICA · REACTOR CENTRAL</div>
+<div class="reactor-wrap"><div class="reactor" id="reactor" role="button" aria-label="Hablar con JARVIS"><div class="halo"></div><div class="halo h2"></div><div class="halo h3"></div><div class="halo h4"></div><div class="orbit"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="wave"></div><div class="wave w2"></div><div class="core">J</div></div></div>
+<div class="status" id="status">SISTEMA EN ESPERA · TOQUE EL REACTOR PARA HABLAR</div><button class="primary" id="mic">🎙 INICIAR CONVERSACIÓN</button><button class="primary" id="stop" style="margin-top:8px;border-color:#8a5260;background:linear-gradient(180deg,#46202b,#21111a)">■ TERMINAR CONVERSACIÓN</button>
+<div class="transcript"><small>ENTRADA DE VOZ</small><span id="heard">Esperando instrucciones, señor Jherico.</span></div><div class="transcript"><small>RESPUESTA DE JARVIS</small><span id="reply">A su disposición, señor Jherico. Todos los sistemas visuales están preparados.</span></div>
+<div class="grid"><button class="tile" id="apps"><b>▣ CONTROL DE APLICACIONES</b><small>Prueba de comandos de voz</small></button><button class="tile" id="security"><b>◈ PROTOCOLO DE SEGURIDAD</b><small>Protección del dispositivo</small></button></div>
+<div class="warn"><b>Nota técnica:</b> este prototipo permite conversación por voz mientras la página permanece abierta. El reconocimiento depende del navegador, los permisos y normalmente de una conexión a internet. Todavía no puede activarse con «Hola Jarvis» en segundo plano, bloquear ni apagar Android. Eso requerirá desarrollar e instalar una aplicación Android nativa.</div><footer>J.A.R.V.I.S. · PROTOTIPO EXPERIMENTAL 03.3</footer></main>
+<script>
+const app=document.getElementById('app'),statusEl=document.getElementById('status'),heard=document.getElementById('heard'),reply=document.getElementById('reply'),mic=document.getElementById('mic');
+let recognition=null, sessionActive=false, isListening=false, isSpeaking=false, restartTimer=null;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function setStatus(t){statusEl.textContent=t;}
+function speak(t){
+  reply.textContent=t;
+  isSpeaking=true; isListening=false;
+  app.classList.remove('listening'); app.classList.add('speaking');
+  if(recognition){try{recognition.stop()}catch(e){}}
+  if(!('speechSynthesis' in window)){
+    isSpeaking=false;app.classList.remove('speaking');setStatus('VOZ NO DISPONIBLE EN ESTE NAVEGADOR');
+    if(sessionActive) scheduleListen(); return;
+  }
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=.92;u.pitch=.82;
+  u.onend=()=>{isSpeaking=false;app.classList.remove('speaking');if(sessionActive)scheduleListen();else setStatus('SISTEMA EN ESPERA · A SU DISPOSICIÓN')};
+  u.onerror=()=>{isSpeaking=false;app.classList.remove('speaking');setStatus('NO SE PUDO REPRODUCIR LA VOZ');if(sessionActive)scheduleListen()};
+  window.speechSynthesis.speak(u);
+}
+function command(t){
+  heard.textContent=t;
+  const x=t.toLowerCase();
+  if(x.includes('hola jarvis')||x.includes('buenos días jarvis')) return speak('A su disposición, señor Jherico. ¿Qué desea que hagamos?');
+  if(x.includes('youtube')){speak('Por supuesto, señor Jherico. Intentando abrir YouTube.');setTimeout(()=>window.open('https://m.youtube.com','_blank'),700);return}
+  if(x.includes('whatsapp')){speak('Como ordene, señor Jherico. Intentando abrir WhatsApp.');setTimeout(()=>window.open('https://wa.me/','_blank'),700);return}
+  if(x.includes('bloquea')||x.includes('apaga el celular')||x.includes('pantalla de bloqueo')) return speak('Señor Jherico, esta versión web no tiene permiso para bloquear ni apagar Android. Esa función necesitará la aplicación nativa.');
+  if(x.includes('cómo estás')||x.includes('como estas')) return speak('Funcionando dentro de mis posibilidades, señor Jherico. ¿Y usted, cómo se encuentra?');
+  if(x.includes('qué puedes hacer')||x.includes('que puedes hacer')) return speak('Por ahora puedo conversar mediante voz, responder algunas frases y probar comandos sencillos. Todavía estamos desarrollando el control real del teléfono.');
+  speak('Le escucho, señor Jherico. Me ha dicho: '+t+'. En esta versión todavía no estoy conectado a un modelo de inteligencia artificial para responder preguntas abiertas.');
+}
+function showError(code){
+  const msgs={
+    'not-allowed':'Chrome o Android bloqueó el micrófono. Revise el permiso del sitio y el permiso de Chrome en Ajustes.',
+    'service-not-allowed':'El navegador no permite el servicio de reconocimiento desde este archivo local. Se necesita probarlo desde una página HTTPS.',
+    'audio-capture':'No se encontró un micrófono disponible.',
+    'network':'El reconocimiento no pudo conectarse. Compruebe internet.',
+    'no-speech':'No detecté voz. Hable cerca del micrófono e inténtelo otra vez.',
+    'language-not-supported':'El servicio no admite el idioma seleccionado.'
+  };
+  reply.textContent=msgs[code]||('Error de reconocimiento: '+code+'.');
+  setStatus('ERROR: '+code.toUpperCase());
+}
+function scheduleListen(){clearTimeout(restartTimer);restartTimer=setTimeout(startRecognition,650)}
+function startRecognition(){
+  if(!sessionActive||isSpeaking||!recognition)return;
+  try{recognition.start()}catch(e){
+    setStatus('NO SE PUDO INICIAR EL MICRÓFONO');
+    reply.textContent='Chrome no inició el micrófono ('+(e.name||'error')+'). Termine la conversación e inténtelo de nuevo.';
+  }
+}
+function listen(){
+  if(!SR){speak('Señor Jherico, este navegador no ofrece reconocimiento de voz compatible.');return}
+  if(sessionActive)return;
+  sessionActive=true;mic.textContent='🎙 CONVERSACIÓN ACTIVA';
+  recognition=new SR();recognition.lang='es-PE';recognition.continuous=true;recognition.interimResults=true;recognition.maxAlternatives=1;
+  recognition.onstart=()=>{isListening=true;app.classList.remove('speaking');app.classList.add('listening');setStatus('ESCUCHANDO · HABLE AHORA')};
+  recognition.onresult=e=>{
+    let finalText='';
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      const text=e.results[i][0].transcript;
+      if(e.results[i].isFinal)finalText+=text;
+    }
+    if(finalText.trim())command(finalText.trim());
+  };
+  recognition.onerror=e=>{
+    isListening=false;app.classList.remove('listening');
+    if(e.error==='no-speech'){
+      if(sessionActive&&!isSpeaking)scheduleListen();
+      return;
+    }
+    sessionActive=false;mic.textContent='🎙 INICIAR CONVERSACIÓN';showError(e.error);
+  };
+  recognition.onend=()=>{
+    isListening=false;app.classList.remove('listening');
+    if(sessionActive&&!isSpeaking)scheduleListen();
+    else if(!sessionActive){mic.textContent='🎙 INICIAR CONVERSACIÓN';if(!isSpeaking)setStatus('SISTEMA EN ESPERA · A SU DISPOSICIÓN')}
+  };
+  startRecognition();
+}
+function stopConversation(){
+  sessionActive=false;isSpeaking=false;clearTimeout(restartTimer);
+  if(recognition){try{recognition.stop()}catch(e){}}
+  if('speechSynthesis'in window)window.speechSynthesis.cancel();
+  app.classList.remove('listening','speaking');mic.textContent='🎙 INICIAR CONVERSACIÓN';
+  setStatus('CONVERSACIÓN FINALIZADA');reply.textContent='Cuando me necesite, aquí estaré, señor Jherico.';
+}
+mic.onclick=listen;document.getElementById('reactor').onclick=listen;document.getElementById('stop').onclick=stopConversation;
+document.getElementById('apps').onclick=()=>speak('Señor Jherico, puedo intentar abrir YouTube o WhatsApp mediante comandos de voz mientras esta página permanezca abierta.');
+document.getElementById('security').onclick=()=>speak('Protocolo de seguridad: use un PIN seguro, active el bloqueo automático y configure Encontrar mi dispositivo. El bloqueo directo desde esta página aún no está disponible.');
+</script></body></html>
